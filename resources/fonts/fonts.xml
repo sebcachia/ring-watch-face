@@ -1,0 +1,8 @@
+<fonts>
+    <font id="TimeFont" filename="time.fnt" antialias="true"/>
+    <font id="TopFont" filename="top.fnt" antialias="true"/>
+    <font id="MiddleFont" filename="middle.fnt" antialias="true"/>
+    <font id="RingFont" filename="ring.fnt" antialias="true"/>
+    <font id="IconsOutline" filename="icons_outline.fnt" antialias="true"/>
+    <font id="IconsSolid" filename="icons_solid.fnt" antialias="true"/>
+</fonts>

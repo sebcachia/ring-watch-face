@@ -1,0 +1,13 @@
+Ring
+Copyright 2026 Sebastian Cachia
+
+Licensed under the Apache License, Version 2.0, see LICENSE.
+
+This repository includes, and the watch face uses, work by others:
+
+- Nunito, copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1.
+  Licence: tools/font/OFL.txt
+- Phosphor Icons, copyright 2020-2021 Phosphor Icons, MIT License.
+  Licence: tools/font/phosphor/LICENSE
+
+The files in resources/fonts are made from these two with tools/make_fonts.py.

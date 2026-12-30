@@ -1,6 +1,6 @@
 import Toybox.Lang;
 
-// Colors for one background and accent choice. All are among the watch's 64 colors.
+// Colors for one background and accent choice. All are among the 64 colors every Garmin can show.
 class Theme {
     public var background as Number;
     public var text as Number;

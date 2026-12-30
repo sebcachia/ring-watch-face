@@ -11,6 +11,19 @@ class WatchData {
     private var _bodyBattery as Number?;
     private var _stress as Number?;
 
+    // Not every watch counts floors or keeps body battery and stress.
+    static function isAvailable(type as Number) as Boolean {
+        switch (type) {
+            case DATA_FLOORS:
+                return ActivityMonitor.Info has :floorsClimbed;
+            case DATA_BODY_BATTERY:
+                return SensorHistory has :getBodyBatteryHistory;
+            case DATA_STRESS:
+                return SensorHistory has :getStressHistory;
+        }
+        return true;
+    }
+
     // Call at the start of each draw: sensor history is read again once a minute.
     function refresh(minute as Number) as Void {
         if (minute != _minute) {
@@ -75,6 +88,9 @@ class WatchData {
     }
 
     private function value(type as Number) as Number? {
+        if (!isAvailable(type)) {
+            return null;
+        }
         switch (type) {
             case DATA_STEPS:
                 return ActivityMonitor.getInfo().steps;
@@ -87,13 +103,13 @@ class WatchData {
             case DATA_WATCH_BATTERY:
                 return Math.round(System.getSystemStats().battery).toNumber();
             case DATA_BODY_BATTERY:
-                if (_bodyBattery == null && SensorHistory has :getBodyBatteryHistory) {
+                if (_bodyBattery == null) {
                     _bodyBattery = newest(SensorHistory.getBodyBatteryHistory(
                         {:period => 10, :order => SensorHistory.ORDER_NEWEST_FIRST}));
                 }
                 return _bodyBattery;
             case DATA_STRESS:
-                if (_stress == null && SensorHistory has :getStressHistory) {
+                if (_stress == null) {
                     _stress = newest(SensorHistory.getStressHistory(
                         {:period => 10, :order => SensorHistory.ORDER_NEWEST_FIRST}));
                 }

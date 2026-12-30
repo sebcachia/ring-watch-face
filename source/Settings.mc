@@ -40,8 +40,22 @@ module Settings {
     const ICONS = "icons";
     const DATE_FORMAT = "dateFormat";
 
-    // Every choice for a setting as [saved number, label]. The first is the default.
+    // Every choice this watch can offer, as [saved number, label]. The first is the default.
     function options(key as String) as Array<Array> {
+        var all = allOptions(key);
+        if (!key.equals(TOP) && !key.equals(MIDDLE) && !key.equals(RING)) {
+            return all;
+        }
+        var available = [] as Array<Array>;
+        for (var i = 0; i < all.size(); i++) {
+            if (WatchData.isAvailable(all[i][0] as Number)) {
+                available.add(all[i]);
+            }
+        }
+        return available;
+    }
+
+    function allOptions(key as String) as Array<Array> {
         if (key.equals(BACKGROUND)) {
             return [[0, "Black"], [1, "White"], [2, "Navy"], [3, "Forest"], [4, "Burgundy"]] as Array<Array>;
         } else if (key.equals(ACCENT)) {

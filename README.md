@@ -1,6 +1,6 @@
 # Ring
 
-Ring is a watch face for the Garmin Forerunner 255 Music. I wanted the time, the date, my steps and my body battery on one screen and nothing else, so that's what it shows. The ring around the edge is the body battery, and it goes from blue to amber to red as you run out.
+Ring is a watch face for round Garmin watches. I made it for my Forerunner 255 Music, because I wanted the time, the date, my steps and my body battery on one screen and nothing else, so that's what it shows. The ring around the edge is the body battery, and it goes from blue to amber to red as you run out.
 
 ![Six versions of the watch face with different colours, data and icons](docs/looks.png)
 
@@ -20,21 +20,25 @@ Everything is in a menu on the watch, so you don't need the phone app.
 | Icons | None, outline, solid |
 | Date format | Seven, from `Wed 30` to `2026-12-30` |
 
-12 or 24 hours, and km or miles, follow the settings of the watch.
+12 or 24 hours, and km or miles, follow the settings of the watch. If your watch can't count floors, that choice isn't in the list.
+
+On watches with an AMOLED screen there is also an always-on version, with only the time, the top line and a thin ring on black. It moves a little every minute, and no pixel is lit for two minutes in a row, to make burn-in less likely.
 
 ## Install
 
-It isn't in Garmin's store, so you copy one file to the watch with a USB cable. This is for the **Forerunner 255 Music** only. The 255S has a smaller screen, and I haven't built it for the plain 255.
+It isn't in Garmin's store, so you copy one file to the watch with a USB cable. There are 70 of these files, one for each kind of watch.
 
-1. Download `Ring.prg` from the [latest release](https://github.com/sebcachia/ring-watch-face/releases/latest).
+**I only have the Forerunner 255 Music.** On the others I've tried every screen size in Garmin's simulator, but not on a real watch. If something looks wrong on yours, [open an issue](https://github.com/sebcachia/ring-watch-face/issues) and tell me which watch it is.
+
+1. Find the file for your watch in [this list](docs/WATCHES.md), download it from the [latest release](https://github.com/sebcachia/ring-watch-face/releases/latest) and rename it to `Ring.prg`.
 2. Connect the watch to your computer.
-   - **Mac:** Finder doesn't show this watch. Install [OpenMTP](https://openmtp.ganeshrvel.com/), quit Garmin Express if it's running, and open OpenMTP.
+   - **Mac:** Finder doesn't show these watches. Install [OpenMTP](https://openmtp.ganeshrvel.com/), quit Garmin Express if it's running, and open OpenMTP.
    - **Windows:** the watch should appear in File Explorer. I've only tried this on a Mac.
 3. On the watch, open the folder `GARMIN`, then `APPS`, and copy `Ring.prg` into it.
 4. Unplug the watch and give it a moment.
-5. Hold **UP**, choose **Watch Face**, go to **Ring** and apply it. Its settings are in the same place.
+5. Choose Ring as your watch face on the watch. On a Forerunner 255, hold **UP**, choose **Watch Face**, go to **Ring** and apply it. Its settings are in the same place.
 
-To update, copy the new file over the old one. Your settings stay. To remove it, delete `Ring.prg` from the same folder.
+To update, copy the new file over the old one, with the same name. Your settings stay. To remove it, delete `Ring.prg` from the same folder.
 
 ## Good to know
 
@@ -44,15 +48,15 @@ To update, copy the new file over the old one. Your settings stay. To remove it,
 
 ## Build it yourself
 
-You need a Mac, Java and Garmin's [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/). In the SDK Manager, download an SDK and the device "Forerunner 255 Music". Devices are grouped by API level, and there is no search. Then:
+You need a Mac, Java and Garmin's [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/). In the SDK Manager, download an SDK and the device files for your watch. Devices are grouped by API level, and there is no search. Then:
 
 ```bash
 ./build.sh
 ```
 
-This makes `bin/Ring.prg`. The first time it also makes a key to sign it with, which stays on your computer.
+This makes `bin/Ring-fr255m.prg`, for the Forerunner 255 Music. For another watch add its id from [manifest.xml](manifest.xml), such as `./build.sh fr265`, or `all` for every one. The first time it also makes a key to sign it with, which stays on your computer.
 
-The drawing is in [RingView.mc](source/RingView.mc), and the settings are in [Settings.mc](source/Settings.mc). If you change a font size in [make_fonts.py](tools/make_fonts.py), run it with Python and Pillow, and copy the `base` numbers it prints into `RingView.mc`.
+The drawing is in [RingView.mc](source/RingView.mc), and the settings are in [Settings.mc](source/Settings.mc). Fonts and icons for all nine screen sizes come from [make_fonts.py](tools/make_fonts.py), which needs Python and Pillow.
 
 ## Licence
 
